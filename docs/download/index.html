@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CarbonZ for Mac</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/carbon.css">
+  <script src="/assets/config.js"></script>
+</head>
+<body>
+  <header class="cz-header">
+    <a class="cz-logo" href="/" data-cz-logo>CarbonZ</a>
+    <a href="/signin/" style="color:var(--ink);font-weight:500;text-decoration:none">Sign in</a>
+  </header>
+  <main class="cz-band">
+    <section class="cz-card" aria-live="polite">
+      <p class="cz-eyebrow">Download</p>
+      <h1>CarbonZ for Mac</h1>
+      <p class="cz-help" style="margin:0 0 16px">macOS 14 or later · Apple silicon and Intel</p>
+
+      <div id="direct" hidden>
+        <a class="cz-btn cz-btn--ink" id="direct-link" href="#">Download for Mac</a>
+      </div>
+
+      <div id="early">
+        <p class="cz-lead">The Mac app is in early access. Builds go out in batches. Leave your email and we'll send you a download link when yours is ready.</p>
+        <form id="form" novalidate>
+          <div class="cz-field">
+            <label for="email">Email</label>
+            <input class="cz-input" id="email" type="email" autocomplete="email" required placeholder="you@company.com">
+          </div>
+          <button class="cz-btn cz-btn--ink" id="submit" type="submit">Get early access</button>
+        </form>
+        <p class="cz-error" id="error" role="alert" hidden></p>
+        <p class="cz-ok" id="ok" hidden>You're on the list. We'll email you when your build is ready.</p>
+      </div>
+
+      <p class="cz-help" style="margin-top:20px">Developers: <code style="font-family:var(--font-mono)">brew install carbonz</code> (coming soon)</p>
+    </section>
+  </main>
+  <footer class="cz-footer"><a href="/">carbon-z.app</a></footer>
+  <script src="/assets/logo.js"></script>
+  <script type="module">
+    // When the first notarized build is on GitHub Releases, set this to the latest .dmg URL.
+    const DOWNLOAD_URL = null;
+    const $ = (id) => document.getElementById(id);
+    if (DOWNLOAD_URL) { $("direct-link").href = DOWNLOAD_URL; $("direct").hidden = false; $("early").hidden = true; }
+    $("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("error").hidden = true;
+      const email = $("email").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("error").textContent = "Enter a valid email address."; $("error").hidden = false; return; }
+      $("submit").disabled = true;
+      const { supabase } = await import("/assets/auth.js");
+      const { error } = await supabase.from("early_access").insert({ email, source: "download" });
+      $("submit").disabled = false;
+      if (error && error.code !== "23505") { $("error").textContent = "Something went wrong. Try again in a minute."; $("error").hidden = false; return; }
+      $("form").hidden = true; $("ok").hidden = false;
+    });
+  </script>
+</body>
+</html>

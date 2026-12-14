@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · CarbonZ</title>
+  <meta name="description" content="Sign in to CarbonZ.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/carbon.css">
+  <script src="/assets/config.js"></script>
+</head>
+<body>
+  <header class="cz-header">
+    <a class="cz-logo" href="/" data-cz-logo>CarbonZ</a>
+  </header>
+
+  <main class="cz-band">
+    <section class="cz-card" aria-live="polite">
+
+      <!-- Sign-in options -->
+      <div id="view-signin">
+        <p class="cz-eyebrow" id="eyebrow">Sign in</p>
+        <h1>Welcome to CarbonZ</h1>
+        <p class="cz-lead">Powerful AI agents. Never rogue.</p>
+
+        <p class="cz-note" id="desktop-note" hidden>
+          <span aria-hidden="true">▲</span>
+          <span>You're signing in to the CarbonZ app on this computer. If you didn't just click "Sign in" in the app, close this tab.</span>
+        </p>
+
+        <button class="cz-btn cz-btn--outline" id="google" type="button" hidden>
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.1 6.5-8.9 12.2-8.9z"/></svg>
+          Continue with Google
+        </button>
+        <div class="cz-divider" id="google-divider" hidden>or</div>
+
+        <form id="email-form" novalidate>
+          <div class="cz-field">
+            <label for="email">Work email</label>
+            <input class="cz-input" id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+            <span class="cz-help">We'll email you a sign-in link. No password needed.</span>
+          </div>
+          <button class="cz-btn cz-btn--ink" id="email-submit" type="submit">Email me a sign-in link</button>
+        </form>
+        <p class="cz-error" id="error" role="alert" hidden></p>
+      </div>
+
+      <!-- Link sent -->
+      <div id="view-sent" hidden>
+        <p class="cz-eyebrow">Check your email</p>
+        <h1>Your link is on its way</h1>
+        <p class="cz-lead">We sent a sign-in link to <strong id="sent-to"></strong>. Open it in this browser. It works once and expires in an hour.</p>
+        <button class="cz-btn cz-btn--outline" id="back" type="button">Use a different email</button>
+      </div>
+
+      <!-- Signed in, desktop hand-off -->
+      <div id="view-desktop" hidden>
+        <p class="cz-eyebrow">CarbonZ app</p>
+        <h1>Continue to the app</h1>
+        <p class="cz-lead">Signed in as <strong id="desktop-email"></strong>.</p>
+        <button class="cz-btn cz-btn--blue" id="desktop-continue" type="button">Open CarbonZ</button>
+        <button class="cz-btn cz-btn--outline" id="desktop-switch" type="button">Use a different account</button>
+        <p class="cz-error" id="desktop-error" role="alert" hidden></p>
+      </div>
+
+      <!-- Opening the app -->
+      <div id="view-opening" hidden>
+        <p class="cz-eyebrow">CarbonZ app</p>
+        <h1>Opening CarbonZ…</h1>
+        <p class="cz-lead">If the app didn't open, click the button. You can close this tab once you're signed in.</p>
+        <a class="cz-btn cz-btn--blue" id="open-link" href="#">Open CarbonZ</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="cz-footer">
+    <a href="/">carbon-z.app</a> · Key values never leave your computer.
+  </footer>
+
+  <script src="/assets/logo.js"></script>
+  <script type="module" src="/signin/signin.js"></script>
+</body>
+</html>

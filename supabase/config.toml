@@ -1,0 +1,17 @@
+# Only the settings this project depends on. Apply with the Supabase CLI or set the same values in the dashboard.
+[auth]
+site_url = "https://www.carbon-z.app"
+additional_redirect_urls = ["https://www.carbon-z.app/signin/", "https://carbon-z.app/signin/"]
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+
+[auth.email]
+enable_signup = true
+otp_expiry = 3600
+
+[functions.desktop-authorize]
+verify_jwt = true
+
+[functions.desktop-exchange]
+# Called by the desktop app before it has a user session.
+verify_jwt = false
