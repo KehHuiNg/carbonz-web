@@ -35,7 +35,7 @@ function HomePage() {
     <SiteLayout>
       <section className="relative overflow-hidden bg-ground">
         <div className="absolute inset-y-0 right-0 hidden w-1/2 text-line lg:block" aria-hidden="true">
-          <Pattern kind="tow-rows" className="opacity-30" />
+          <Pattern kind="tow-rows" />
         </div>
         <div className="relative mx-auto grid max-w-content items-center gap-12 px-6 py-12 lg:py-24 xl:grid-cols-[1.2fr_1fr] xl:gap-12">
           <div>
@@ -121,7 +121,7 @@ function HomePage() {
 
       <section className="mx-auto max-w-content px-6 py-8" aria-labelledby="decoy-title">
         <Card variant="blue" className="relative overflow-hidden p-6 sm:p-8 lg:p-10">
-          <Pattern kind="blue-twill" className="opacity-[0.08]" />
+          <Pattern kind="blue-twill" className="opacity-15" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <Eyebrow className="text-on-blue/75">Traps</Eyebrow>

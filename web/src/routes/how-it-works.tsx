@@ -1,3 +1,4 @@
+import { Pattern } from "@/components/brand/Pattern";
 import { lazy, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { KeyRound, MapPin, ScanSearch, Wrench } from "lucide-react";
@@ -104,6 +105,9 @@ function HowItWorksPage() {
           </>
         }
       >
+        <div className="relative mb-6 h-40 overflow-hidden rounded-22 border border-line sm:h-56" role="img" aria-label="Dark carbon tows with one blue tow picked out: one agent caught going rogue">
+          <Pattern kind="signal-tows" />
+        </div>
         <DeferredDiagram label="the trap key story"><TrapStory /></DeferredDiagram>
       </Chapter>
 

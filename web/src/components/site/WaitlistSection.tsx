@@ -1,5 +1,6 @@
 import { Button } from "@/components/brand/Button";
 import { Card } from "@/components/brand/Card";
+import { Pattern } from "@/components/brand/Pattern";
 import { DOWNLOAD_URL, SIGNIN_URL } from "./SiteHeader";
 
 type UserType = string;
@@ -9,8 +10,9 @@ export function presetWaitlistRole(_userType: UserType) {}
 
 export function WaitlistSection({ heading = "Get CarbonZ", description = "Download the Mac app, or sign in to your account." }: { heading?: string; description?: string }) {
   return (
-    <section id="waitlist" className="scroll-mt-24 bg-ground px-6 py-24">
-      <div className="mx-auto max-w-[900px]">
+    <section id="waitlist" className="relative scroll-mt-24 overflow-hidden bg-ground px-6 py-24">
+      <Pattern kind="tow-rows" />
+      <div className="relative mx-auto max-w-[900px]">
         <Card className="p-8 md:p-10">
           <h2 className="text-display-l">{heading}</h2>
           <p className="mt-3 text-body-l text-ink-muted">{description}</p>

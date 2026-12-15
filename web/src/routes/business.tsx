@@ -204,7 +204,7 @@ function BusinessPage() {
 
       <section id="msps" className="scroll-mt-24 px-6 py-16">
         <Card variant="blue" className="relative mx-auto max-w-[1200px] overflow-hidden p-8 md:p-12">
-          <Pattern kind="blue-twill" className="opacity-[0.08]" />
+          <Pattern kind="blue-twill" className="opacity-15" />
           <div className="relative">
           <Eyebrow className="text-on-blue/75">For managed service providers</Eyebrow>
           <h2 className="mt-3 max-w-3xl text-display-l">Run AI agent security for all your clients.</h2>
