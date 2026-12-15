@@ -38,3 +38,12 @@ A static site (no build step) plus a Supabase backend. It provides:
 ## Tests
 
 `supabase/functions/_shared/pkce.ts` passes the RFC 7636 S256 test vector. Run `node --experimental-strip-types` on a small script, or `deno test`.
+
+## Marketing site (web/)
+
+The marketing pages are a Vite + React app in `web/`, ported from the old Lovable site.
+`web/public/` holds the static sign-in, account and download pages, which are copied as-is.
+
+    cd web && npm install && npm run build   # writes ../docs, then commit docs/
+
+`npm run build` empties `docs/` and rebuilds it, so edit files in `web/`, never in `docs/`.

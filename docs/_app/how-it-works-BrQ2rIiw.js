@@ -1,0 +1,1 @@
+const t=8e3,n=7e3,u=6500,i=4e3;function s(r){const e=r%8e3;return e>=5500?5:e>=4e3?4:e>=3e3?3:e>=1500?2:e>=500?1:0}function _(r){const e=r%7e3;return e>=3600?4:e>=2400?3:e>=1200?2:1}function a(r){const e=r%6500;return e>=4800?3:e>=3200?2:e>=1600?1:0}function f(r){const e=r%4e3;return e>=3e3?3:e>=2e3?2:e>=1e3?1:0}export{u as C,t as K,i as M,n as T,a,s as b,_ as c,f as g};

@@ -1,0 +1,75 @@
+/* CarbonZ design system v2 (Carbon): tokens and the few components the sign-in pages need. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&family=DM+Mono:wght@400&display=swap");
+
+:root {
+  --ground: #FFFFFF; --surface: #F5F3F0; --surface-raised: #FFFFFF;
+  --line: #E8E4DE; --line-strong: #8A817A;
+  --ink: #1A1412; --ink-muted: #5C534D;
+  --blue: #2E6BFF; --blue-ink: #1F4FD1; --blue-soft: #E3EBFF; --on-blue: #FFFFFF;
+  --mint: #7BE0BF; --mint-ink: #1F6B53; --mint-soft: #D3F5E9;
+  --focus: #1F4FD1;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --shadow-card: 0 1px 2px rgba(26,20,18,.05), 0 8px 24px rgba(26,20,18,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #1C1614; --surface: #262019; --surface-raised: #2F2823;
+    --line: #3A302B; --line-strong: #857970;
+    --ink: #F2EEEA; --ink-muted: #CFC6BF;
+    --blue-ink: #7FA6FF; --blue-soft: #1A2A55;
+    --mint-ink: #7BE0BF; --mint-soft: #143A2F; --focus: #7FA6FF;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--ground); color: var(--ink); font: 400 16px/24px var(--font-sans); display: flex; flex-direction: column; }
+a { color: var(--blue-ink); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.cz-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 1200px; width: 100%; margin: 0 auto; }
+.cz-logo { color: var(--ink); text-decoration: none; display: inline-flex; align-items: baseline; font: 500 26px/1 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
+.cz-logo__z { height: 0.70em; width: 0.846em; margin-left: 0.02em; vertical-align: baseline; fill: var(--blue); }
+@media (prefers-color-scheme: dark) { .cz-logo__z { fill: #7FA6FF; } }
+
+.cz-band { flex: 1; display: grid; place-items: center; padding: 24px; background-color: var(--surface); background-image: url(/assets/patterns/tow-rows.svg); background-size: 168px 44px; margin: 0 24px 24px; border-radius: 28px; }
+@media (prefers-color-scheme: dark) { .cz-band { background-image: url(/assets/patterns/dark-herringbone.svg); background-size: 60px 30px; } }
+@media (max-width: 520px) { .cz-band { margin: 0 0 0; border-radius: 0; padding: 16px; } }
+
+.cz-card { width: 100%; max-width: 440px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-card); padding: 32px; }
+.cz-eyebrow { font: 600 11px/16px var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 8px; }
+h1 { font: 500 32px/38px var(--font-display); letter-spacing: -0.01em; margin: 0 0 8px; }
+.cz-lead { color: var(--ink-muted); margin: 0 0 24px; }
+
+.cz-note { display: flex; gap: 10px; align-items: flex-start; background: var(--blue-soft); color: var(--blue-ink); border-radius: 14px; padding: 12px 14px; font: 500 14px/20px var(--font-sans); margin: 0 0 20px; }
+
+.cz-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid transparent; font: 600 16px/20px var(--font-sans); text-decoration: none; cursor: pointer; }
+.cz-btn--ink { background: var(--ink); color: var(--ground); }
+.cz-btn--ink:hover { opacity: .88; }
+.cz-btn--blue { background: var(--blue); color: var(--on-blue); }
+.cz-btn--blue:hover { background: var(--blue-ink); }
+.cz-btn--outline { background: var(--surface-raised); color: var(--ink); border-color: var(--line-strong); }
+.cz-btn--outline:hover { border-color: var(--ink); }
+.cz-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.cz-btn + .cz-btn { margin-top: 12px; }
+
+.cz-divider { display: flex; align-items: center; gap: 12px; color: var(--ink-muted); font: 500 12px/16px var(--font-sans); margin: 20px 0; }
+.cz-divider::before, .cz-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.cz-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.cz-field label { font: 600 13px/16px var(--font-sans); }
+.cz-input { min-height: 52px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); font: 400 16px/20px var(--font-sans); }
+.cz-help { font: 500 12px/16px var(--font-sans); color: var(--ink-muted); }
+.cz-error { color: var(--blue-ink); font: 600 14px/20px var(--font-sans); margin: 12px 0 0; }
+.cz-ok { background: var(--mint-soft); color: var(--mint-ink); border-radius: 14px; padding: 12px 14px; font: 500 14px/20px var(--font-sans); }
+
+.cz-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.cz-row:first-of-type { border-top: 0; }
+.cz-row dt { color: var(--ink-muted); }
+.cz-row dd { margin: 0; font-weight: 600; text-align: right; word-break: break-all; }
+.cz-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 600 12px/16px var(--font-sans); background: var(--mint-soft); color: var(--mint-ink); }
+
+.cz-footer { text-align: center; color: var(--ink-muted); font-size: 13px; padding: 0 24px 24px; }
+.cz-footer a { color: var(--ink-muted); }
+[hidden] { display: none !important; }
