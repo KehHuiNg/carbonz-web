@@ -89,7 +89,7 @@ function HowItWorksPage() {
           { title: "Where it looks", copy: "Known key files in your home folder, such as ~/.ssh and ~/.aws, and .env files in the folders where your code lives." },
           { title: "What you see", copy: "The kind of key, where it is and its first and last two characters. Never the key itself." },
           { title: "What it could not check", copy: "A folder your Mac did not let us open is listed by name. We never call that a clean result." },
-          { title: "What it does not cover", copy: "The Mac Keychain, and kinds of key we do not know yet." },
+          { title: "What it does not cover", copy: "The Mac Keychain, keys in environment variables, and kinds of key we do not know yet." },
         ]} />
       </Chapter>
 
