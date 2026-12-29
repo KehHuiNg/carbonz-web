@@ -112,7 +112,7 @@ function HomePage() {
           </Link>
           <Link to="/developers" className="group block rounded-22">
             <Card variant="dark" className="flex min-h-64 flex-col justify-between rounded-22 p-8 transition-transform duration-200 group-hover:-translate-y-0.5">
-              <div><h2 className="text-display-m">For developers</h2><p className="mt-4 text-body-l">Free, open-source CLI. One command.</p><code className="mt-6 inline-block rounded-8 border border-dark-band-ink/30 px-4 py-3 font-mono text-code">npx carbonz init</code></div>
+              <div><h2 className="text-display-m">For developers</h2><p className="mt-4 text-body-l">See which keys your agents can reach, and block them. Free for your own laptop.</p></div>
               <ArrowRight className="mt-8 h-8 w-8 text-blue-ink-dark transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Card>
           </Link>

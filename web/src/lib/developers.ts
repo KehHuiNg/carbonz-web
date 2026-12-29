@@ -1,5 +1,5 @@
 export const INIT_TERMINAL_LINES = [
-  "npx carbonz init",
+  "First check of this computer",
   "✓ Found 3 agents: Claude Code, Codex, Cursor",
   "✓ Found 27 keys across 7 platforms",
   "▲ 3 keys your agents can reach have admin rights",

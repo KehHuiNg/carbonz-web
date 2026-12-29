@@ -8,7 +8,7 @@ export function InitTerminal() {
   const elapsed = story.reducedMotion ? INIT_TERMINAL_DURATION_MS : story.elapsed;
   const lines: TerminalLine[] = getVisibleInitLines(elapsed).map((text, index) => ({
     text,
-    tone: index === 0 ? "prompt" : index === 3 ? "critical" : index === 6 ? "success" : "default",
+    tone: index === 3 ? "critical" : index === 6 ? "success" : "default",
   }));
 
   const replay = () => {
@@ -18,10 +18,10 @@ export function InitTerminal() {
 
   return (
     <div ref={story.ref}>
-      <Terminal title="carbonz init" lines={lines} className="min-h-[340px] border-line-strong shadow-none" />
+      <Terminal title="CarbonZ · example" lines={lines} className="min-h-[340px] border-line-strong shadow-none" />
       <div className="[&_ol]:text-ground [&_ol_span]:text-ground [&_p]:text-ground/70 [&_button]:border-ground [&_button]:text-ground [&_button]:hover:bg-ground [&_button]:hover:text-ink">
         <StoryControls
-          caption="One command finds your agents, checks their access and plants local traps."
+          caption="An example first check: it finds your agents, checks their access and plants local traps."
           playing={story.playing}
           onToggle={elapsed >= INIT_TERMINAL_DURATION_MS ? replay : () => story.setPlaying((current) => !current)}
           reducedMotion={story.reducedMotion}

@@ -1,6 +1,6 @@
 import { lazy } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Code2, Eye, ListChecks, Mail, PackageCheck, X } from "lucide-react";
+import { Check, Eye, ListChecks, Mail, PackageCheck, X } from "lucide-react";
 import { Button, Card, Eyebrow } from "@/components/brand";
 import { PrivacyLedger } from "@/components/trust/PrivacyLedger";
 import { DeferredDiagram } from "@/components/motion/DeferredDiagram";
@@ -20,7 +20,6 @@ export const Route = createFileRoute("/trust")({
 });
 
 const buildItems = [
-  { icon: Code2, title: "Open-source CLI", copy: "Read the code before you run it.", link: true },
   { icon: PackageCheck, title: "Signed releases with published checksums", copy: "Check that the release you downloaded is the release we published." },
   { icon: ListChecks, title: "Our own dependencies locked down", copy: "Install scripts off, new versions held back before we use them, and every build listed in a software bill of materials." },
   { icon: Eye, title: "A helper watching for tampering", copy: "A small helper watches for anyone changing CarbonZ's own settings." },
@@ -56,12 +55,11 @@ function TrustPage() {
       <section className="site-band">
         <div className="mx-auto max-w-[1200px]">
           <Eyebrow>How we build it</Eyebrow><h2 className="mt-3 text-display-l">Controls you can inspect</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
             {buildItems.map((item) => (
               <Card key={item.title} className="p-6">
                 <item.icon aria-hidden="true" />
                 <h3 className="mt-5 text-title">{item.title}</h3><p className="mt-3 text-body text-ink-muted">{item.copy}</p>
-                {item.link && <a href="https://github.com/carbonz" target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 text-label text-blue-ink">Open source on GitHub <ArrowUpRight aria-hidden="true" /></a>}
               </Card>
             ))}
           </div>

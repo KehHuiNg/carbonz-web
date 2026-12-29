@@ -12,13 +12,13 @@ export const Route = createFileRoute("/pricing")({
   staticData: { sitemap: true },
   head: () => marketingHead(
     "CarbonZ pricing · Free, Pro, Business and MSP",
-    "Start with the free open-source CLI, add Pro for €15 a month or €144 a year, or protect your fleet with Business.",
+    "Start free on your own laptop, add Pro for €15 a month or €144 a year, or protect your fleet with Business.",
     "/pricing",
   ),
   component: PricingPage,
 });
 
-const freeFeatures = ["Open-source CLI", "Key inventory", "Checks before every action", "Local decoy keys", "Session timeline"];
+const freeFeatures = ["Key inventory", "Checks before every action", "Local decoy keys", "Session timeline"];
 const proFeatures = ["Everything in Free", "Key swap", "Website allowlist per project", "Trap keys that work anywhere", "Safe clean-up and safer replacement", "Worm and breach alerts within hours"];
 const businessFeatures = ["Everything in Pro for every developer", "Fleet discovery through Intune, Jamf or Kandji", "AI app inventory for Google Workspace and Microsoft 365", "One company policy", "Approvals in Slack and Teams", "Are-we-affected fleet response", "Offboarding", "Monthly risk report", "SSO and audit log"];
 
@@ -27,7 +27,7 @@ function PlanCta({ href, children, variant = "ghost" }: { href: string; children
 }
 
 const questions = [
-  ["Is the CLI really free and open source?", "Yes. The CLI, key inventory, local checks, local traps and session timeline are Free and open source."],
+  ["What is free?", "Key inventory, local checks, local traps and the session timeline, on your own laptop."],
   ["Do you see my keys?", "No. Key values never leave your computer. CarbonZ cloud receives fingerprints and the metadata listed on the Trust page."],
   ["What happens when I hit Replace?", "You preview the change first, then confirm it. You can undo it for 30 days."],
   ["Does it slow my agent down?", "Checks run locally in milliseconds."],

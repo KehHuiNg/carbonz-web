@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Code2, GitBranch, Github, Package, Settings2, Sparkles, TerminalSquare } from "lucide-react";
+import { ArrowRight, Check, Code2, GitBranch, Package, Settings2, Sparkles, TerminalSquare } from "lucide-react";
 import { Button, Card, Eyebrow, Pattern } from "@/components/brand";
 import { InitTerminal } from "@/components/developers/InitTerminal";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -10,13 +10,13 @@ export const Route = createFileRoute("/developers")({
   staticData: { sitemap: true },
   head: () => marketingHead(
     "CarbonZ for developers · Let agents work, keep your keys",
-    "A free, open-source CLI that checks Claude Code, Codex and Cursor actions, protects your keys and plants local traps.",
+    "A free app for your Mac that checks what your AI agents do, protects your keys and plants local traps.",
     "/developers",
   ),
   component: DevelopersPage,
 });
 
-const freeFeatures = ["Open-source CLI", "Key inventory", "Checks before every action", "Local traps", "Session timeline"];
+const freeFeatures = ["Key inventory", "Checks before every action", "Local traps", "Session timeline"];
 const proFeatures = ["Key swap", "Website allowlist per project", "Traps that work anywhere", "Safe clean-up, then replace with something safer", "Worm and breach alerts within hours"];
 
 function BlockPrompt() {
@@ -69,12 +69,11 @@ function DevelopersPage() {
       <section className="px-6 py-24">
         <div className="mx-auto grid max-w-[1200px] items-center gap-12 xl:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <p className="inline-flex rounded-pill border border-line bg-surface px-4 py-2 text-label text-ink-muted">Free · Open source · One command</p>
+            <p className="inline-flex rounded-pill border border-line bg-surface px-4 py-2 text-label text-ink-muted">Free for your own laptop</p>
             <h1 className="mt-6 text-display-xl">Let your agents go full send. Keep your keys.</h1>
-            <p className="mt-6 text-body-l text-ink-muted">A free, open-source CLI that stops Claude Code, Codex and Cursor from touching what they shouldn't. One command, under 5 minutes to Protected.</p>
+            <p className="mt-6 text-body-l text-ink-muted">A free app for your Mac that stops AI agents from touching what they shouldn't.</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Button size="l" asChild><a href="/download/">Download for Mac <ArrowRight aria-hidden="true" /></a></Button>
-              <Button size="l" variant="secondary" asChild><a href="https://github.com/carbonz" target="_blank" rel="noreferrer"><Github aria-hidden="true" /> Star on GitHub</a></Button>
             </div>
           </div>
           <div className="relative overflow-hidden rounded-28 bg-dark-band p-5 text-dark-band-ink md:p-8">
