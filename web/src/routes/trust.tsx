@@ -1,31 +1,32 @@
-import { lazy } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Eye, ListChecks, Mail, PackageCheck, X } from "lucide-react";
+import { Check, Eye, ListChecks, Mail, RotateCcw } from "lucide-react";
 import { Button, Card, Eyebrow } from "@/components/brand";
-import { PrivacyLedger } from "@/components/trust/PrivacyLedger";
-import { DeferredDiagram } from "@/components/motion/DeferredDiagram";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { marketingHead } from "@/components/site/site-head";
-
-const DataFlow = lazy(() => import("@/components/trust/DataFlow").then((module) => ({ default: module.DataFlow })));
 
 export const Route = createFileRoute("/trust")({
   staticData: { sitemap: true },
   head: () => marketingHead(
-    "Trust and privacy · What CarbonZ keeps and sends",
-    "See exactly which CarbonZ data stays on your computer, which fingerprints and metadata go to the EU cloud, and which security work is planned.",
+    "Trust and privacy · What CarbonZ reads and keeps",
+    "What CarbonZ reads on your Mac, what it keeps and what is still planned. The app sends nothing about your keys anywhere.",
     "/trust",
   ),
   component: TrustPage,
 });
 
-const buildItems = [
-  { icon: PackageCheck, title: "Signed releases with published checksums", copy: "Check that the release you downloaded is the release we published." },
-  { icon: ListChecks, title: "Our own dependencies locked down", copy: "Install scripts off, new versions held back before we use them, and every build listed in a software bill of materials." },
-  { icon: Eye, title: "A helper watching for tampering", copy: "A small helper watches for anyone changing CarbonZ's own settings." },
+const columns = [
+  { title: "What it reads", items: ["Files where keys usually sit, when you start a check", "The list of projects in Claude Code's settings", "Claude Code's own settings, to add and check the guard"] },
+  { title: "What it keeps, on your Mac", items: ["The kind of key and where it is", "Its first and last two characters, and a fingerprint", "What the guard blocked"] },
+  { title: "What it sends", items: ["Nothing about your keys, files or projects", "The app needs no account", "This website stores your email if you ask for early access"] },
 ];
 
-const planned = ["External penetration test", "Public bug bounty", "SOC 2"];
+const buildItems = [
+  { icon: RotateCcw, title: "Every change can be undone", copy: "You see a change to Claude Code's settings before it is made, and can remove it later." },
+  { icon: ListChecks, title: "Our own dependencies locked down", copy: "Install scripts off, new versions held back before we use them, and every build listed in a software bill of materials." },
+  { icon: Eye, title: "Changes to the guard are reported", copy: "If something else changes the guard in Claude Code's settings, CarbonZ tells you." },
+];
+
+const planned = ["Signed Mac release with checksums", "Outside security test", "Public bug bounty"];
 
 function TrustPage() {
   return (
@@ -34,27 +35,27 @@ function TrustPage() {
         <div className="mx-auto max-w-[1200px]">
           <Eyebrow>Trust and privacy</Eyebrow>
           <h1 className="mt-4 max-w-4xl text-display-xl">A tool that sees your keys has to earn it.</h1>
-          <p className="mt-6 max-w-3xl text-body-l text-ink-muted">Here is exactly what CarbonZ runs, what it keeps, and what it sends.</p>
+          <p className="mt-6 max-w-3xl text-body-l text-ink-muted">Here is what CarbonZ reads, what it keeps, and what it sends.</p>
         </div>
       </section>
 
       <section className="site-band">
         <div className="mx-auto max-w-[1200px]">
-          <Eyebrow>The data boundary</Eyebrow><h2 className="mt-3 text-display-l">What stays, what goes</h2>
-          <div className="mt-8"><DeferredDiagram label="the data boundary diagram"><DataFlow /></DeferredDiagram></div>
+          <h2 className="text-display-l">What stays, what goes</h2>
+          <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            {columns.map((column) => (
+              <Card key={column.title} className="p-6">
+                <h3 className="text-display-s">{column.title}</h3>
+                <ul className="mt-5 space-y-4">{column.items.map((item) => <li key={item} className="flex gap-3 text-body"><Check className="mt-1 size-5 shrink-0" aria-hidden="true" />{item}</li>)}</ul>
+              </Card>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="px-6 py-16">
-        <div className="mx-auto max-w-[1100px]">
-          <Eyebrow>Verify it yourself</Eyebrow><h2 className="mt-3 text-display-l">Privacy ledger preview</h2><p className="mt-4 max-w-3xl text-body-l text-ink-muted">Every cloud request is listed with its time, destination and payload. Filter it for key values.</p>
-          <div className="mt-8"><PrivacyLedger /></div>
-        </div>
-      </section>
-
-      <section className="site-band">
         <div className="mx-auto max-w-[1200px]">
-          <Eyebrow>How we build it</Eyebrow><h2 className="mt-3 text-display-l">Controls you can inspect</h2>
+          <h2 className="text-display-l">How we build it</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {buildItems.map((item) => (
               <Card key={item.title} className="p-6">
@@ -64,23 +65,11 @@ function TrustPage() {
             ))}
           </div>
           <Card variant="dark" className="mt-8 p-6 md:p-8">
-            <Eyebrow className="text-dark-band-ink/70">Planned before Business launch</Eyebrow>
+            <h3 className="text-title">Planned, not done yet</h3>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
-              {planned.map((item) => <div key={item} className="rounded-8 border border-dark-band-ink/30 p-4"><span className="rounded-pill border border-dark-band-ink/30 px-3 py-1 text-caption">Planned</span><p className="mt-3 text-title">{item}</p></div>)}
+              {planned.map((item) => <div key={item} className="rounded-8 border border-dark-band-ink/30 p-4"><p className="text-title">{item}</p></div>)}
             </div>
-            <p className="mt-5 text-body-s text-dark-band-ink/70">These are plans, not completed certifications or assessments.</p>
           </Card>
-        </div>
-      </section>
-
-      <section className="px-6 py-16">
-        <div className="mx-auto max-w-[1100px]">
-          <Eyebrow>For employees</Eyebrow><h2 className="mt-3 text-display-l">What your employer sees</h2><p className="mt-4 text-body-l text-ink-muted">IT sees findings and blocks, not people's screens.</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <Card className="p-6 md:p-8"><h3 className="text-display-s">IT sees</h3><ul className="mt-5 space-y-4">{["Agents running on your work device", "Risky findings", "Blocked actions", "Exposed keys as fingerprints"].map((item) => <li key={item} className="flex gap-3 text-body"><Check className="mt-1 shrink-0" aria-hidden="true" />{item}</li>)}</ul></Card>
-            <Card className="p-6 md:p-8"><h3 className="text-display-s">IT doesn't see</h3><ul className="mt-5 space-y-4">{["Key values", "Full session replays without an incident flag or your consent", "File contents"].map((item) => <li key={item} className="flex gap-3 text-body"><X className="mt-1 shrink-0 text-ink-muted" aria-hidden="true" />{item}</li>)}</ul></Card>
-          </div>
-          <p className="mt-5 text-body-s text-ink-muted">Built for EU works councils and GDPR. Every replay is logged.</p>
         </div>
       </section>
 

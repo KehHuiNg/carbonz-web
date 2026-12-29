@@ -47,3 +47,7 @@ The marketing pages are a Vite + React app in `web/`, ported from the old Lovabl
     cd web && npm install && npm run build   # writes ../docs, then commit docs/
 
 `npm run build` empties `docs/` and rebuilds it, so edit files in `web/`, never in `docs/`.
+
+### Taken down on 29 December 2026
+
+The site now describes only what the app does: find, protect and prove, for Claude Code on a Mac. The business, developer and pricing pages, and the parts about key swap, traps, clean-up and company policy, are in the history at `bc959c1`. Bring a page back only when the app does what it says.
