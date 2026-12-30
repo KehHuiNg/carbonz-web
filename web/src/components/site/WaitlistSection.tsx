@@ -3,7 +3,7 @@ import { Card } from "@/components/brand/Card";
 import { Pattern } from "@/components/brand/Pattern";
 import { DOWNLOAD_URL } from "./SiteHeader";
 
-export function WaitlistSection({ heading = "Try it early", description = "The Mac app is not ready to download yet. Leave your email and we will send you a link when it is." }: { heading?: string; description?: string }) {
+export function WaitlistSection({ heading = "Try it early", description = "CarbonZ is a test build today, so there is no public download yet. Leave your email and we'll send you a link when there is." }: { heading?: string; description?: string }) {
   return (
     <section id="waitlist" className="relative scroll-mt-24 overflow-hidden bg-ground px-6 py-24">
       <Pattern kind="tow-rows" />

@@ -8,10 +8,10 @@ export interface ExplainerScene {
 }
 
 export const EXPLAINER_SCENES: ExplainerScene[] = [
-  { start: 0, end: 6_000, shortTitle: "Agents at work", caption: "AI agents are brilliant. They write code, run commands and ship." },
-  { start: 6_000, end: 12_000, shortTitle: "A trick in the README", caption: "But they read everything, and some things are written to trick them." },
-  { start: 12_000, end: 19_000, shortTitle: "Stopped before it runs", caption: "CarbonZ stops Claude Code reading the keys on your Mac." },
-  { start: 19_000, end: 25_000, shortTitle: "Never rogue", caption: "Powerful AI agents. Never rogue." },
+  { start: 0, end: 6_000, shortTitle: "AI at work", caption: "Your AI can write code, run commands and put your app online." },
+  { start: 6_000, end: 12_000, shortTitle: "Hidden text in a file", caption: "It also reads what is in a project, and some text is written to mislead it." },
+  { start: 12_000, end: 19_000, shortTitle: "Stopped before it runs", caption: "CarbonZ stops Claude Code opening the saved keys it has locked." },
+  { start: 19_000, end: 25_000, shortTitle: "Keep your keys", caption: "Build with AI. Keep your keys to yourself." },
 ];
 
 export function getExplainerScene(elapsed: number) {

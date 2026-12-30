@@ -48,6 +48,10 @@ The marketing pages are a Vite + React app in `web/`, ported from the old Lovabl
 
 `npm run build` empties `docs/` and rebuilds it, so edit files in `web/`, never in `docs/`.
 
+### Wording (30 December 2026)
+
+The site follows the plain words guide in the app repository (`docs/plain-words.md`). It describes only what the test build does. Undo, the check before you share and Codex are named as being built. `web/public/carbonz-social.png` is a 1200 by 630 picture of the homepage without its header: take it again when the headline changes.
+
 ### Taken down on 29 December 2026
 
 The site now describes only what the app does: find, protect and prove, for Claude Code on a Mac. The business, developer and pricing pages, and the parts about key swap, traps, clean-up and company policy, are in the history at `bc959c1`. Bring a page back only when the app does what it says.

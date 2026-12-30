@@ -13,7 +13,7 @@ export const Route = createFileRoute("/how-it-works")({
   staticData: { sitemap: true },
   head: () => marketingHead(
     "How it works · CarbonZ",
-    "CarbonZ finds the keys Claude Code can reach on your Mac, blocks them and lets you test the block.",
+    "CarbonZ finds the keys saved on your Mac, locks them away from Claude Code and tests the locks.",
     "/how-it-works",
   ),
   component: HowItWorksPage,
@@ -21,8 +21,8 @@ export const Route = createFileRoute("/how-it-works")({
 
 const chapterLinks = [
   { id: "find", short: "1 Find", icon: ScanSearch },
-  { id: "protect", short: "2 Protect", icon: KeyRound },
-  { id: "prove", short: "3 Prove", icon: BadgeCheck },
+  { id: "protect", short: "2 Lock", icon: KeyRound },
+  { id: "prove", short: "3 Test", icon: BadgeCheck },
 ];
 
 function Facts({ items }: { items: { title: string; copy: string }[] }) {
@@ -57,7 +57,7 @@ function HowItWorksPage() {
       <section className="mx-auto w-[calc(100%-32px)] max-w-content px-6 py-16 sm:w-[calc(100%-48px)] sm:px-8 lg:px-12 lg:py-24">
         <div className="max-w-4xl">
           <h1 className="font-display text-display-xl font-medium">How CarbonZ keeps your keys out of reach</h1>
-          <p className="mt-6 text-body-l text-ink-muted">Three steps, for Claude Code on a Mac. No security degree needed.</p>
+          <p className="mt-6 text-body-l text-ink-muted">Like a safety vest: put it on and get to work. For Claude Code on a Mac.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {chapterLinks.map((chapter) => (
               <Button asChild key={chapter.id} variant="secondary" size="m">
@@ -82,39 +82,39 @@ function HowItWorksPage() {
       <Chapter
         id="find"
         number={1}
-        title="Find the keys Claude Code can reach"
-        copy="Claude Code runs as you, so it can open most files you can. CarbonZ looks in the places keys usually sit and lists what it finds."
+        title="Find your keys"
+        copy="A key is a password that apps use. Claude Code can open most files you can, including saved keys. CarbonZ looks where keys usually are and lists them."
       >
         <Facts items={[
-          { title: "Where it looks", copy: "Known key files in your home folder, such as ~/.ssh and ~/.aws, and .env files in the folders where your code lives." },
+          { title: "Where it looks", copy: "The usual places in your home folder, and the hidden files where your projects keep their keys (.env)." },
           { title: "What you see", copy: "The kind of key, where it is and its first and last two characters. Never the key itself." },
-          { title: "What it could not check", copy: "A folder your Mac did not let us open is listed by name. We never call that a clean result." },
-          { title: "What it does not cover", copy: "The Mac Keychain, keys in environment variables, and kinds of key we do not know yet." },
+          { title: "What it could not check", copy: "A folder your Mac did not let us open is listed by name. We never count that as nothing found." },
+          { title: "What it does not cover", copy: "The Mac Keychain, and kinds of key we don't know yet. Your app's own code can still read the keys inside its project." },
         ]} />
       </Chapter>
 
       <Chapter
         id="protect"
         number={2}
-        title="Block them with Claude Code's own locks"
-        copy="Claude Code already has strong locks, but they are off until someone sets them up. CarbonZ sets them up around your keys, and adds a check before each file read."
+        title="Lock them away"
+        copy="Claude Code has its own locks, but someone has to set them up. CarbonZ does that with one button, and adds a check before each file is opened."
       >
-        <DeferredDiagram label="the blocked read animation"><CheckMiniLoop /></DeferredDiagram>
+        <DeferredDiagram label="the example"><CheckMiniLoop /></DeferredDiagram>
         <div className="mt-6"><Facts items={[
-          { title: "You see the change first", copy: "CarbonZ shows exactly what it will add to Claude Code's settings. Remove it any time and your own later changes stay." },
-          { title: "What may stop working", copy: "Pushing to GitHub over HTTPS, the GitHub command line and npm publishing can fail inside Claude Code. We say so before you turn it on." },
+          { title: "You see the change first", copy: "CarbonZ shows what it will add to Claude Code's settings. You can turn it off at any time, and your other settings stay." },
+          { title: "What may stop working", copy: "Some commands that need a key, such as sending code to GitHub. We say so before you turn it on, and you can leave one kind of key open." },
         ]} /></div>
       </Chapter>
 
       <Chapter
         id="prove"
         number={3}
-        title="Prove the block works"
-        copy="A lock you have not tried is a guess. CarbonZ sends pretend requests for your keys through the block and shows what happened to each."
+        title="Test the locks"
+        copy="CarbonZ tests the locks by itself, with fake keys. It says Protected only after the locks held."
       >
         <Facts items={[
-          { title: "What the test does today", copy: "It checks CarbonZ's own part of the block. It does not start Claude Code or test its locks." },
-          { title: "What we are building next", copy: "A test where Claude Code itself goes after a fake key in several ways, and you see which were blocked." },
+          { title: "What we saw on a Mac", copy: "On 30 December 2026 the locks stopped 165 of 167 tries. The other two were a project's own code reading its own key file, as expected." },
+          { title: "What we are building next", copy: "Undo, for when your AI changes or deletes something. A check before you share your app, also for Lovable. Locks for Codex." },
         ]} />
       </Chapter>
     </SiteLayout>
