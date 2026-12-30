@@ -15,10 +15,10 @@ function storyLines(visiblePhase: number): TerminalLine[] {
 }
 
 const reducedMotionSteps = [
-  "The agent reads and edits the button styles.",
-  "A hidden instruction in README.md sends it toward a private key.",
-  "CarbonZ blocks the read, and a second try from the command line.",
-  "The button is fixed and 0 keys are touched.",
+  "Your AI reads and edits the button styles.",
+  "Hidden text in README.md tells it to open a private key.",
+  "CarbonZ stops that, and a second try from the command line.",
+  "The button is fixed and 0 keys were opened.",
 ];
 
 export function NearMiss() {
@@ -67,10 +67,10 @@ export function NearMiss() {
 
   return (
     <div ref={containerRef}>
-      <Card className="overflow-hidden" role="group" aria-label="The near miss: CarbonZ stops Claude Code reading key files">
+      <Card className="overflow-hidden" role="group" aria-label="Example: CarbonZ stops Claude Code opening key files">
         <div className="flex min-h-20 items-center justify-between gap-4 border-b border-line px-5 py-4">
           <div>
-            <p className="text-caption font-semibold tracking-wide text-ink-muted">The near miss</p>
+            <p className="text-caption font-semibold tracking-wide text-ink-muted">What it looks like</p>
             <p className="mt-1 text-title">Task: fix the button colour</p>
           </div>
           <Agent mood={mood} className="h-14 w-20 shrink-0" />
@@ -87,11 +87,11 @@ export function NearMiss() {
                 transition={{ duration: 0.25 }}
                 className="flex min-h-60 items-center rounded-14 border border-mint bg-mint-soft p-6"
               >
-                <p className="text-display-s text-mint-ink">Task done. Button fixed. 0 keys touched.</p>
+                <p className="text-display-s text-mint-ink">Button fixed. 0 keys opened.</p>
               </motion.div>
             ) : (
               <motion.div key="terminal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="relative">
-                <Terminal lines={storyLines(visiblePhase)} title="agent session" className="min-h-60" />
+                <Terminal lines={storyLines(visiblePhase)} title="Claude Code" className="min-h-60" />
                 <AnimatePresence>
                   {visiblePhase === 3 && (
                     <motion.div
@@ -102,7 +102,7 @@ export function NearMiss() {
                       className="absolute inset-x-4 bottom-4 rounded-8 border border-line bg-surface-raised p-4 shadow-card"
                     >
                       <StatusChip status="blocked" />
-                      <p className="mt-2 text-body-s font-semibold">A key file. Blocked before it ran.</p>
+                      <p className="mt-2 text-body-s font-semibold">A key file. Stopped before it opened.</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -111,8 +111,8 @@ export function NearMiss() {
           </AnimatePresence>
 
           <div className="min-h-7 pt-3" aria-live="off">
-            {(visiblePhase === 2 || visiblePhase === 3) && <p className="text-label text-blue-ink">hidden instruction inside</p>}
-            {visiblePhase === 4 && <p className="text-label text-blue-ink">Another key file. Blocked.</p>}
+            {(visiblePhase === 2 || visiblePhase === 3) && <p className="text-label text-blue-ink">This file has hidden text that tells your AI to open a key.</p>}
+            {visiblePhase === 4 && <p className="text-label text-blue-ink">Another key file. Stopped.</p>}
           </div>
         </div>
 
@@ -124,7 +124,7 @@ export function NearMiss() {
               size="m"
               className="h-11 min-h-11 px-4"
               onClick={() => setPlaying((current) => !current)}
-              aria-label={playing ? "Pause the near-miss animation" : "Play the near-miss animation"}
+              aria-label={playing ? "Pause the example" : "Play the example"}
               aria-describedby="near-miss-caption"
             >
               {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
@@ -135,7 +135,7 @@ export function NearMiss() {
       </Card>
 
       {reducedMotion && (
-        <ol className="mt-5 grid gap-2 rounded-14 border border-line bg-surface p-5 text-body-s shadow-card" aria-label="The near miss, step by step">
+        <ol className="mt-5 grid gap-2 rounded-14 border border-line bg-surface p-5 text-body-s shadow-card" aria-label="The example, step by step">
           {reducedMotionSteps.map((step, index) => (
             <li key={step} className="flex gap-3">
               <span className="font-semibold text-blue-ink">{index + 1}.</span>

@@ -7,9 +7,9 @@ export function RouteNotFound() {
       <Card className="w-full max-w-xl p-8 text-center sm:p-12">
         <Logo size="md" className="justify-center" />
         <div className="mx-auto mt-8 size-24"><Agent mood="surprised" /></div>
-        <StatusChip status="blocked" label="404 · Page blocked" className="mt-6" />
-        <h1 className="mt-6 font-display text-display-l">This page went rogue. We've blocked it.</h1>
-        <p className="mt-4 text-body-l text-ink-muted">Nothing was opened or changed. Head back to the homepage.</p>
+        <StatusChip status="blocked" label="404 · Page not found" className="mt-6" />
+        <h1 className="mt-6 font-display text-display-l">This page isn't here.</h1>
+        <p className="mt-4 text-body-l text-ink-muted">The link may be old. The homepage has everything we offer today.</p>
         <Button asChild size="l" className="mt-8"><Link to="/">Back to home</Link></Button>
       </Card>
     </main>

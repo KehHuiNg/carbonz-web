@@ -8,7 +8,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { title: "CarbonZ" },
-      { name: "description", content: "Powerful AI agents. Never rogue." },
+      { name: "description", content: "Build with AI. Keep your keys to yourself." },
     ],
   }),
   component: RootComponent,

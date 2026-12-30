@@ -6,7 +6,7 @@ export function Agent({ mood = "idle", className }: { mood?: AgentMood; classNam
   const surprised = mood === "surprised";
   const happy = mood === "happy";
   return (
-    <svg viewBox="0 0 160 140" className={cn("size-32", className)} role="img" aria-label={`Agent, ${mood}`}>
+    <svg viewBox="0 0 160 140" className={cn("size-32", className)} role="img" aria-label={`Your AI, ${mood}`}>
       {mood === "working" && <><rect x="8" y="48" width="24" height="14" rx="7" fill="var(--blue)" /><rect x="128" y="48" width="24" height="14" rx="7" fill="var(--blue)" /></>}
       {happy && <><rect x="8" y="88" width="28" height="14" rx="7" transform="rotate(-28 8 88)" fill="var(--blue)" /><rect x="124" y="88" width="28" height="14" rx="7" transform="rotate(28 124 88)" fill="var(--blue)" /></>}
       <rect x="24" y="14" width="112" height="112" rx="34" fill="var(--blue-soft)" />

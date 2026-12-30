@@ -33,7 +33,7 @@ export function PosterFrame({ animated = false, progress = 1 }: { animated?: boo
       <div className="flex size-full flex-col items-center justify-center gap-[3%] text-center">
         <Logo className="text-[clamp(24px,5vw,48px)]" />
         <motion.div initial={false} animate={{ opacity: progress > 0.35 ? 1 : 0, y: animated && progress <= 0.35 ? 16 : 0 }} transition={{ duration: 0 }}>
-          <h2 className="max-w-xl font-display text-[clamp(18px,4.5vw,56px)] font-medium leading-[1.05] tracking-[-0.02em]">Powerful AI agents.<br />Never <span className="underline decoration-blue decoration-4 underline-offset-4 sm:underline-offset-8">rogue</span>.</h2>
+          <h2 className="max-w-xl font-display text-[clamp(18px,4.5vw,56px)] font-medium leading-[1.05] tracking-[-0.02em]">Build with AI.<br />Keep your <span className="underline decoration-blue decoration-4 underline-offset-4 sm:underline-offset-8">keys</span> to yourself.</h2>
           {animated && <p className="mt-[4%] inline-flex rounded-pill border border-ink bg-ink px-3 py-1 text-[10px] font-semibold text-ground sm:px-5 sm:py-2 sm:text-label">Get early access</p>}
         </motion.div>
       </div>
@@ -83,7 +83,7 @@ function CheckScene({ progress, still }: { progress: number; still: boolean }) {
   const blocked = still || progress > 0.52;
   return (
     <Frame>
-      <SceneLabel>A CSS fix reaches for your private key</SceneLabel>
+      <SceneLabel>A button fix reaches for your private key</SceneLabel>
       <div className="relative mt-[2%] flex h-[80%] items-center justify-center">
         <motion.div className="absolute left-[3%] top-[12%] z-10" animate={{ x: blocked ? 0 : progress * 60 }}><Agent mood={blocked ? "surprised" : "working"} className={still ? "size-20" : "size-[clamp(80px,15vw,180px)]"} /></motion.div>
         <motion.div className="relative flex w-[62%] items-center justify-center rounded-28 border border-line bg-surface p-[8%]" animate={{ scale: blocked ? 1 : 1 + progress * 0.08, borderColor: blocked ? "var(--blue)" : "var(--ink)" }}>
