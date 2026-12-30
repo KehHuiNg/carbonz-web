@@ -5,12 +5,7 @@ import { Pattern } from "@/components/brand/Pattern";
 const columns = [
   { title: "Product", links: [
     { label: "How it works", to: "/how-it-works" },
-    { label: "Pricing", to: "/pricing" },
-  ] },
-  { title: "For", links: [
-    { label: "IT teams", to: "/business" },
-    { label: "Developers", to: "/developers" },
-    { label: "MSPs", to: "/business", hash: "msps" },
+    { label: "Trust and privacy", to: "/trust" },
   ] },
 ] as const;
 
@@ -30,7 +25,7 @@ export function SiteFooter() {
                 <div key={column.title}>
                   <h2 className="text-label">{column.title}</h2>
                   <ul className="mt-4 space-y-3 text-body-s text-dark-band-ink/75">
-                    {column.links.map((link) => <li key={link.label}><Link to={link.to} {...("hash" in link ? { hash: link.hash } : {})} className="hover:text-dark-band-ink">{link.label}</Link></li>)}
+                    {column.links.map((link) => <li key={link.label}><Link to={link.to} className="hover:text-dark-band-ink">{link.label}</Link></li>)}
                   </ul>
                 </div>
               ))}
@@ -38,8 +33,7 @@ export function SiteFooter() {
                 <h2 className="text-label">Account</h2>
                 <ul className="mt-4 space-y-3 text-body-s text-dark-band-ink/75">
                   <li><a href="/signin/" className="hover:text-dark-band-ink">Sign in</a></li>
-                  <li><a href="/download/" className="hover:text-dark-band-ink">Download for Mac</a></li>
-                  <li><Link to="/trust" className="hover:text-dark-band-ink">Trust and privacy</Link></li>
+                  <li><a href="/download/" className="hover:text-dark-band-ink">Get early access</a></li>
                   <li><a href="mailto:team@carbonz.dev" className="hover:text-dark-band-ink">Contact team@carbonz.dev</a></li>
                 </ul>
               </div>

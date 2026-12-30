@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Check, Code2, FileKey, FileText, GitBranch, Laptop, Rocket, Smartphone, TestTube2 } from "lucide-react";
+import { Check, Code2, FileText, Laptop, Rocket, TestTube2 } from "lucide-react";
 import { Logo, Agent, StatusChip } from "@/components/brand";
 import { EXPLAINER_SCENES, getExplainerProgress } from "@/lib/explainer";
 import { cn } from "@/lib/utils";
@@ -34,7 +34,7 @@ export function PosterFrame({ animated = false, progress = 1 }: { animated?: boo
         <Logo className="text-[clamp(24px,5vw,48px)]" />
         <motion.div initial={false} animate={{ opacity: progress > 0.35 ? 1 : 0, y: animated && progress <= 0.35 ? 16 : 0 }} transition={{ duration: 0 }}>
           <h2 className="max-w-xl font-display text-[clamp(18px,4.5vw,56px)] font-medium leading-[1.05] tracking-[-0.02em]">Powerful AI agents.<br />Never <span className="underline decoration-blue decoration-4 underline-offset-4 sm:underline-offset-8">rogue</span>.</h2>
-          {animated && <p className="mt-[4%] inline-flex rounded-pill border border-ink bg-ink px-3 py-1 text-[10px] font-semibold text-ground sm:px-5 sm:py-2 sm:text-label">Download for Mac</p>}
+          {animated && <p className="mt-[4%] inline-flex rounded-pill border border-ink bg-ink px-3 py-1 text-[10px] font-semibold text-ground sm:px-5 sm:py-2 sm:text-label">Get early access</p>}
         </motion.div>
       </div>
     </Frame>
@@ -96,47 +96,6 @@ function CheckScene({ progress, still }: { progress: number; still: boolean }) {
   );
 }
 
-function SwapScene({ progress, still }: { progress: number; still: boolean }) {
-  const swapped = still || progress > 0.5;
-  return (
-    <Frame>
-      <SceneLabel>The right request gets the real key at the last moment</SceneLabel>
-      <div className="grid h-[80%] grid-cols-[0.7fr_1fr_0.8fr] items-center gap-[4%]">
-        <div className="text-center"><Agent mood="working" className="mx-auto size-[clamp(70px,12vw,150px)]" /><code className="mt-2 inline-block rounded-8 border border-line bg-surface p-[5%] text-[clamp(10px,1.4vw,18px)]">cz_standin_••••</code></div>
-        <motion.div className="relative rounded-14 border border-line bg-surface p-[6%] text-center shadow-card" animate={{ scale: 1 }}><Logo size="sm" className="justify-center" /><p className="mt-[3%] text-caption">On your computer</p><code className="mt-[5%] block rounded-8 border border-line bg-mint p-[5%] text-[clamp(10px,1.4vw,18px)] text-on-mint">ghp_••••3f9a</code><motion.div className="absolute -right-[8%] top-1/2 size-[8%] rounded-full border border-line bg-blue" animate={{ x: swapped ? 40 : -30, opacity: 1 }} /></motion.div>
-        <div className={cn("rounded-14 border p-[6%]", swapped ? "border-line bg-mint text-on-mint" : "border-line-strong bg-surface")}><GitBranch className="size-[clamp(20px,3vw,40px)]" /><p className="mt-[5%] break-all text-code">api.github.com</p><p className="mt-[5%] text-label">{swapped ? "● Allowed" : "Waiting…"}</p></div>
-      </div>
-    </Frame>
-  );
-}
-
-function TrapScene({ progress, still }: { progress: number; still: boolean }) {
-  const caught = still || progress > 0.55;
-  return (
-    <Frame>
-      <SceneLabel>A fake AWS key leaves a forgotten .env file</SceneLabel>
-      <div className="flex h-[78%] items-center justify-around gap-[4%]">
-        <motion.div className="rounded-14 border border-line bg-surface p-[5%]" animate={{ rotate: caught ? -4 : 0 }}><FileKey className="size-[clamp(36px,7vw,80px)]" /><code className="mt-[6%] block text-[clamp(10px,1.5vw,20px)]">AWS_KEY=AKIA••••</code><StatusChip status="decoy" className="mt-[8%]" /></motion.div>
-        <motion.div className="text-display-l text-blue-ink" animate={{ x: still ? 0 : progress * 14 }} transition={{ duration: 0 }}>→</motion.div>
-        <motion.div className={cn("relative rounded-14 border border-line p-[5%]", caught ? "bg-mint text-on-mint" : "bg-surface")} animate={{ scale: caught ? 1 : 0.9 + progress * 0.16 }}><Smartphone className="size-[clamp(36px,7vw,80px)]" /><p className="mt-[5%] max-w-52 text-label">Trap key used from São Paulo</p><p className="mt-[3%] text-caption">Your real keys are fine.</p>{caught && <span className="absolute -right-2 -top-2 size-5 rounded-full border border-line bg-blue" />}</motion.div>
-      </div>
-    </Frame>
-  );
-}
-
-function FleetScene({ progress, still }: { progress: number; still: boolean }) {
-  const count = still ? 12 : Math.max(1, Math.min(12, Math.floor(progress * 16)));
-  return (
-    <Frame className="bg-dark-band text-dark-band-ink">
-      <p className="text-label text-mint">Every laptop. Every agent. One set of rules.</p>
-      <motion.div className="mx-auto mt-[4%] grid h-[72%] max-w-4xl grid-cols-4 content-center gap-[3%]" animate={{ scale: still ? 1 : 1.08 - progress * 0.08 }}>
-        {Array.from({ length: 12 }, (_, index) => <motion.div key={index} className="relative flex aspect-[1.5] items-center justify-center rounded-8 border border-dark-band-ink/30 bg-terminal" animate={{ opacity: index < count ? 1 : 0.15, scale: index < count ? 1 : 0.8 }}><Laptop className="size-[42%] text-dark-band-ink" /><span className="absolute right-[8%] top-[8%] size-[12%] rounded-full bg-mint" /></motion.div>)}
-      </motion.div>
-      <p className="mt-[2%] text-center text-title text-mint">● Protected by one company policy</p>
-    </Frame>
-  );
-}
-
 export function ExplainerScene({ sceneIndex, elapsed, still = false }: { sceneIndex: number; elapsed: number; still?: boolean }) {
   const scene = EXPLAINER_SCENES[sceneIndex] ?? EXPLAINER_SCENES[0]!;
   const localElapsed = still ? scene.start + (scene.end - scene.start) * 0.8 : elapsed;
@@ -144,8 +103,5 @@ export function ExplainerScene({ sceneIndex, elapsed, still = false }: { sceneIn
   if (sceneIndex === 0) return <WorkScene progress={progress} still={still} />;
   if (sceneIndex === 1) return <ReadmeScene progress={progress} still={still} />;
   if (sceneIndex === 2) return <CheckScene progress={progress} still={still} />;
-  if (sceneIndex === 3) return <SwapScene progress={progress} still={still} />;
-  if (sceneIndex === 4) return <TrapScene progress={progress} still={still} />;
-  if (sceneIndex === 5) return <FleetScene progress={progress} still={still} />;
   return <PosterFrame animated={!still} progress={progress} />;
 }
