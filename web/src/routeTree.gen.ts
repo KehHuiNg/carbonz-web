@@ -10,10 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as BusinessRouteImport } from './routes/business'
-import { Route as DevelopersRouteImport } from './routes/developers'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
-import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as TrustRouteImport } from './routes/trust'
 
 const IndexRoute = IndexRouteImport.update({
@@ -21,24 +18,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BusinessRoute = BusinessRouteImport.update({
-  id: '/business',
-  path: '/business',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DevelopersRoute = DevelopersRouteImport.update({
-  id: '/developers',
-  path: '/developers',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
   id: '/how-it-works',
   path: '/how-it-works',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrustRoute = TrustRouteImport.update({
@@ -49,52 +31,31 @@ const TrustRoute = TrustRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/business': typeof BusinessRoute
-  '/developers': typeof DevelopersRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/pricing': typeof PricingRoute
   '/trust': typeof TrustRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/business': typeof BusinessRoute
-  '/developers': typeof DevelopersRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/pricing': typeof PricingRoute
   '/trust': typeof TrustRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/business': typeof BusinessRoute
-  '/developers': typeof DevelopersRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/pricing': typeof PricingRoute
   '/trust': typeof TrustRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    '/' | '/business' | '/developers' | '/how-it-works' | '/pricing' | '/trust'
+  fullPaths: '/' | '/how-it-works' | '/trust'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    '/' | '/business' | '/developers' | '/how-it-works' | '/pricing' | '/trust'
-  id:
-    | '__root__'
-    | '/'
-    | '/business'
-    | '/developers'
-    | '/how-it-works'
-    | '/pricing'
-    | '/trust'
+  to: '/' | '/how-it-works' | '/trust'
+  id: '__root__' | '/' | '/how-it-works' | '/trust'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  BusinessRoute: typeof BusinessRoute
-  DevelopersRoute: typeof DevelopersRoute
   HowItWorksRoute: typeof HowItWorksRoute
-  PricingRoute: typeof PricingRoute
   TrustRoute: typeof TrustRoute
 }
 
@@ -107,32 +68,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/business': {
-      id: '/business'
-      path: '/business'
-      fullPath: '/business'
-      preLoaderRoute: typeof BusinessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/developers': {
-      id: '/developers'
-      path: '/developers'
-      fullPath: '/developers'
-      preLoaderRoute: typeof DevelopersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/how-it-works': {
       id: '/how-it-works'
       path: '/how-it-works'
       fullPath: '/how-it-works'
       preLoaderRoute: typeof HowItWorksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trust': {
@@ -147,10 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  BusinessRoute: BusinessRoute,
-  DevelopersRoute: DevelopersRoute,
   HowItWorksRoute: HowItWorksRoute,
-  PricingRoute: PricingRoute,
   TrustRoute: TrustRoute,
 }
 export const routeTree = rootRouteImport

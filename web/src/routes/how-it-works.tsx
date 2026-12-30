@@ -1,15 +1,11 @@
-import { Pattern } from "@/components/brand/Pattern";
 import { lazy, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { KeyRound, MapPin, ScanSearch, Wrench } from "lucide-react";
-import { Button, Eyebrow } from "@/components/brand";
+import { BadgeCheck, KeyRound, ScanSearch } from "lucide-react";
+import { Button, Card, Eyebrow } from "@/components/brand";
 import { ExplainerPlayer } from "@/components/explainer/ExplainerPlayer";
 import { DeferredDiagram } from "@/components/motion/DeferredDiagram";
 
-const CleanupStory = lazy(() => import("@/components/how-it-works/CleanupStory").then((module) => ({ default: module.CleanupStory })));
-const GuardedBy = lazy(() => import("@/components/how-it-works/GuardedBy").then((module) => ({ default: module.GuardedBy })));
-const KeySwap = lazy(() => import("@/components/how-it-works/KeySwap").then((module) => ({ default: module.KeySwap })));
-const TrapStory = lazy(() => import("@/components/how-it-works/TrapStory").then((module) => ({ default: module.TrapStory })));
+const CheckMiniLoop = lazy(() => import("@/components/how-it-works/MiniLoops").then((module) => ({ default: module.CheckMiniLoop })));
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { marketingHead } from "@/components/site/site-head";
 
@@ -17,18 +13,27 @@ export const Route = createFileRoute("/how-it-works")({
   staticData: { sitemap: true },
   head: () => marketingHead(
     "How it works · CarbonZ",
-    "Four simple ideas keep AI agents on task: check every move, swap real keys for stand-ins, plant trap keys and clean up safely.",
+    "CarbonZ finds the keys Claude Code can reach on your Mac, blocks them and lets you test the block.",
     "/how-it-works",
   ),
   component: HowItWorksPage,
 });
 
 const chapterLinks = [
-  { id: "check", short: "1 Check", title: "Check every move", icon: ScanSearch },
-  { id: "swap", short: "2 Swap", title: "Your agents never hold your real keys", icon: KeyRound },
-  { id: "trap", short: "3 Trap", title: "Traps that catch thieves anywhere", icon: MapPin },
-  { id: "clean-up", short: "4 Clean up", title: "When something goes wrong: clean up first, then replace", icon: Wrench },
+  { id: "find", short: "1 Find", icon: ScanSearch },
+  { id: "protect", short: "2 Protect", icon: KeyRound },
+  { id: "prove", short: "3 Prove", icon: BadgeCheck },
 ];
+
+function Facts({ items }: { items: { title: string; copy: string }[] }) {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      {items.map((item) => (
+        <Card key={item.title} className="p-6"><h3 className="text-title">{item.title}</h3><p className="mt-3 text-body text-ink-muted">{item.copy}</p></Card>
+      ))}
+    </div>
+  );
+}
 
 function Chapter({ id, number, title, copy, chips, children }: { id: string; number: number; title: string; copy: string; chips?: ReactNode; children: ReactNode }) {
   return (
@@ -51,8 +56,8 @@ function HowItWorksPage() {
     <SiteLayout>
       <section className="mx-auto w-[calc(100%-32px)] max-w-content px-6 py-16 sm:w-[calc(100%-48px)] sm:px-8 lg:px-12 lg:py-24">
         <div className="max-w-4xl">
-          <h1 className="font-display text-display-xl font-medium">How CarbonZ keeps agents from going rogue</h1>
-          <p className="mt-6 text-body-l text-ink-muted">Four simple ideas. No security degree needed.</p>
+          <h1 className="font-display text-display-xl font-medium">How CarbonZ keeps your keys out of reach</h1>
+          <p className="mt-6 text-body-l text-ink-muted">Three steps, for Claude Code on a Mac. No security degree needed.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {chapterLinks.map((chapter) => (
               <Button asChild key={chapter.id} variant="secondary" size="m">
@@ -75,49 +80,42 @@ function HowItWorksPage() {
       </nav>
 
       <Chapter
-        id="check"
+        id="find"
         number={1}
-        title="Check every move"
-        copy="Before an agent reads a file, runs a command or calls a website, CarbonZ asks one question: does this fit the task? If not, it's blocked before it happens, and you see why in plain English. No single guard catches everything, so CarbonZ stacks them."
+        title="Find the keys Claude Code can reach"
+        copy="Claude Code runs as you, so it can open most files you can. CarbonZ looks in the places keys usually sit and lists what it finds."
       >
-        <DeferredDiagram label="the layered checks diagram"><GuardedBy /></DeferredDiagram>
+        <Facts items={[
+          { title: "Where it looks", copy: "Known key files in your home folder, such as ~/.ssh and ~/.aws, and .env files in the folders where your code lives." },
+          { title: "What you see", copy: "The kind of key, where it is and its first and last two characters. Never the key itself." },
+          { title: "What it could not check", copy: "A folder your Mac did not let us open is listed by name. We never call that a clean result." },
+          { title: "What it does not cover", copy: "The Mac Keychain, keys in environment variables, and kinds of key we do not know yet." },
+        ]} />
       </Chapter>
 
       <Chapter
-        id="swap"
+        id="protect"
         number={2}
-        title="Your agents never hold your real keys"
-        copy="Agents need keys to do useful work: GitHub, OpenAI, Hugging Face. Normally they get the real thing, so anything that tricks the agent can steal it. With CarbonZ the agent only ever holds a stand-in. When a request goes to the right place, CarbonZ swaps in the real key on your computer, at the last moment. Anywhere else, the stand-in is useless."
-        chips={<span className="rounded-pill border border-blue-soft bg-blue-soft px-3 py-1 text-label text-blue-ink">Pro</span>}
+        title="Block them with Claude Code's own locks"
+        copy="Claude Code already has strong locks, but they are off until someone sets them up. CarbonZ sets them up around your keys, and adds a check before each file read."
       >
-        <DeferredDiagram label="the key swap diagram"><KeySwap /></DeferredDiagram>
+        <DeferredDiagram label="the blocked read animation"><CheckMiniLoop /></DeferredDiagram>
+        <div className="mt-6"><Facts items={[
+          { title: "You see the change first", copy: "CarbonZ shows exactly what it will add to Claude Code's settings. Remove it any time and your own later changes stay." },
+          { title: "What may stop working", copy: "Pushing to GitHub over HTTPS, the GitHub command line and npm publishing can fail inside Claude Code. We say so before you turn it on." },
+        ]} /></div>
       </Chapter>
 
       <Chapter
-        id="trap"
+        id="prove"
         number={3}
-        title="Traps that catch thieves anywhere"
-        copy="CarbonZ plants fake keys where real ones usually live: a .env file, ~/.aws/credentials, an SSH folder. Nothing legitimate ever touches them. If anything reads one on your computer, you know instantly. And if someone steals one and tries it later from anywhere in the world, it phones home and you get an alert in minutes."
-        chips={
-          <>
-            <span className="rounded-pill border border-line bg-surface px-3 py-1 text-label">Local traps: Free</span>
-            <span className="rounded-pill border border-blue-soft bg-blue-soft px-3 py-1 text-label text-blue-ink">Traps that work anywhere: Pro</span>
-          </>
-        }
+        title="Prove the block works"
+        copy="A lock you have not tried is a guess. CarbonZ sends pretend requests for your keys through the block and shows what happened to each."
       >
-        <div className="relative mb-6 h-40 overflow-hidden rounded-22 border border-line sm:h-56" role="img" aria-label="Dark carbon tows with one blue tow picked out: one agent caught going rogue">
-          <Pattern kind="signal-tows" />
-        </div>
-        <DeferredDiagram label="the trap key story"><TrapStory /></DeferredDiagram>
-      </Chapter>
-
-      <Chapter
-        id="clean-up"
-        number={4}
-        title="When something goes wrong: clean up first, then replace"
-        copy="Some malware now watches your keys. If you change a key while it's still running, it notices and wipes your files. That happened in 2026. So CarbonZ always works in this order: find the malware's hiding spots and remove them, check the coast is clear, then replace the exposed keys with something safer."
-      >
-        <DeferredDiagram label="the safe clean-up story"><CleanupStory /></DeferredDiagram>
+        <Facts items={[
+          { title: "What the test does today", copy: "It checks CarbonZ's own part of the block. It does not start Claude Code or test its locks." },
+          { title: "What we are building next", copy: "A test where Claude Code itself goes after a fake key in several ways, and you see which were blocked." },
+        ]} />
       </Chapter>
     </SiteLayout>
   );

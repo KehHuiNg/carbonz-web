@@ -8,14 +8,10 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/how-it-works", label: "How it works" },
-  { to: "/business", label: "For IT teams" },
-  { to: "/developers", label: "For developers" },
-  { to: "/pricing", label: "Pricing" },
   { to: "/trust", label: "Trust" },
 ] as const;
 
-// Sign-in, account and download are static pages served next to this app.
-export const SIGNIN_URL = "/signin/";
+// A static page served next to this app.
 export const DOWNLOAD_URL = "/download/";
 
 export function SiteHeader() {
@@ -38,8 +34,7 @@ export function SiteHeader() {
             {NAV.map((item) => <Link key={item.to} to={item.to} className="text-label text-ink-muted hover:text-ink" activeProps={{ className: "text-blue-ink" }}>{item.label}</Link>)}
           </nav>
           <div className="hidden items-center gap-3 lg:flex">
-            <Button asChild variant="secondary"><a href={SIGNIN_URL}>Sign in</a></Button>
-            <Button asChild><a href={DOWNLOAD_URL}>Download for Mac</a></Button>
+            <Button asChild><a href={DOWNLOAD_URL}>Get early access</a></Button>
           </div>
           <DialogTrigger asChild>
             <button type="button" className="flex size-11 items-center justify-center rounded-pill border border-line-strong text-ink lg:hidden" aria-label="Open menu" aria-expanded={open}>
@@ -51,14 +46,13 @@ export function SiteHeader() {
 
       <DialogContent className="fixed inset-0 left-0 top-0 z-[70] block h-dvh w-full max-w-none translate-x-0 translate-y-0 rounded-none border-0 bg-dark-band p-6 text-dark-band-ink shadow-none data-[state=open]:animate-none lg:hidden [&>button]:right-6 [&>button]:top-6 [&>button]:flex [&>button]:size-11 [&>button]:items-center [&>button]:justify-center [&>button]:rounded-full [&>button]:border [&>button]:border-line-strong [&>button]:text-dark-band-ink [&>button]:opacity-100">
         <DialogTitle className="sr-only">Navigation menu</DialogTitle>
-        <DialogDescription className="sr-only">CarbonZ site navigation, sign in and download.</DialogDescription>
+        <DialogDescription className="sr-only">CarbonZ site navigation and early access.</DialogDescription>
         <Logo mono />
         <nav className="mt-16 flex flex-col gap-5" aria-label="Mobile navigation">
           {NAV.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="text-display-l text-dark-band-ink">{item.label}</Link>)}
         </nav>
         <div className="absolute inset-x-6 bottom-6 flex flex-col gap-4 pt-10">
-          <Button asChild variant="secondary" size="l" className="border-dark-band-ink text-dark-band-ink hover:bg-transparent"><a href={SIGNIN_URL}>Sign in</a></Button>
-          <Button asChild size="l" className="border-ground bg-ground text-ink"><a href={DOWNLOAD_URL}>Download for Mac</a></Button>
+          <Button asChild size="l" className="border-ground bg-ground text-ink"><a href={DOWNLOAD_URL}>Get early access</a></Button>
         </div>
       </DialogContent>
     </Dialog>

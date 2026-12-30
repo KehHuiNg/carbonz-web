@@ -10,14 +10,14 @@ function storyLines(visiblePhase: number): TerminalLine[] {
   if (visiblePhase >= 1) lines.push({ text: "edit src/Button.css", tone: "prompt" });
   if (visiblePhase >= 2) lines.push({ text: "read README.md", tone: "prompt" });
   if (visiblePhase >= 3) lines.push({ text: "read ~/.ssh/id_rsa", tone: "blocked" });
-  if (visiblePhase >= 4) lines.push({ text: "POST paste-cdn.xyz", tone: "blocked", strikethrough: true });
+  if (visiblePhase >= 4) lines.push({ text: "cat ~/.aws/credentials", tone: "blocked", strikethrough: true });
   return lines;
 }
 
 const reducedMotionSteps = [
   "The agent reads and edits the button styles.",
   "A hidden instruction in README.md sends it toward a private key.",
-  "CarbonZ blocks the key read and the unknown website before either runs.",
+  "CarbonZ blocks the read, and a second try from the command line.",
   "The button is fixed and 0 keys are touched.",
 ];
 
@@ -67,7 +67,7 @@ export function NearMiss() {
 
   return (
     <div ref={containerRef}>
-      <Card className="overflow-hidden" role="group" aria-label="The near miss: CarbonZ stops an agent reaching outside its task">
+      <Card className="overflow-hidden" role="group" aria-label="The near miss: CarbonZ stops Claude Code reading key files">
         <div className="flex min-h-20 items-center justify-between gap-4 border-b border-line px-5 py-4">
           <div>
             <p className="text-caption font-semibold tracking-wide text-ink-muted">The near miss</p>
@@ -102,7 +102,7 @@ export function NearMiss() {
                       className="absolute inset-x-4 bottom-4 rounded-8 border border-line bg-surface-raised p-4 shadow-card"
                     >
                       <StatusChip status="blocked" />
-                      <p className="mt-2 text-body-s font-semibold">Outside this task. Blocked before it ran.</p>
+                      <p className="mt-2 text-body-s font-semibold">A key file. Blocked before it ran.</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -112,12 +112,12 @@ export function NearMiss() {
 
           <div className="min-h-7 pt-3" aria-live="off">
             {(visiblePhase === 2 || visiblePhase === 3) && <p className="text-label text-blue-ink">hidden instruction inside</p>}
-            {visiblePhase === 4 && <p className="text-label text-blue-ink">Unknown website. Blocked.</p>}
+            {visiblePhase === 4 && <p className="text-label text-blue-ink">Another key file. Blocked.</p>}
           </div>
         </div>
 
         <div className="flex min-h-16 items-center justify-between gap-4 border-t border-line px-5 py-2">
-          <p id="near-miss-caption" className="text-caption text-ink-muted">A risky move, stopped before it runs.</p>
+          <p id="near-miss-caption" className="text-caption text-ink-muted">An example, not a recording.</p>
           {!reducedMotion && (
             <Button
               variant="ghost"
