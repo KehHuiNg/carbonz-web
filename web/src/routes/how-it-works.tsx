@@ -114,7 +114,7 @@ function HowItWorksPage() {
       >
         <Facts items={[
           { title: "What we saw on a Mac", copy: "On 30 December 2026 the locks stopped 165 of 167 tries. The other two were a project's own code reading its own key file, as expected." },
-          { title: "What we are building next", copy: "Undo, for when your AI changes or deletes something. A check before you share your app, also for Lovable. Locks for Codex." },
+          { title: "What we are building next", copy: "Undo is in the test build too. Next is a check before you share your app, also for Lovable. Then regular checks, and locks for Codex." },
         ]} />
       </Chapter>
     </SiteLayout>

@@ -3,7 +3,7 @@ import { Button, Card, Logo, Pattern, StatCard } from "@/components/brand";
 import { ExplainerLauncher } from "@/components/explainer/ExplainerLauncher";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { WaitlistSection } from "@/components/site/WaitlistSection";
-import { ComingSoonSection, HeroPanel, MainFeatures, QuestionsSection, ToolsSection } from "./Features";
+import { ComingSoonSection, HeroPanel, MainFeatures, QuestionsSection, ToolsSection } from "@/components/home/Features";
 import { FreeCheckSection, PriceSection } from "./NewSections";
 
 const NAV = [

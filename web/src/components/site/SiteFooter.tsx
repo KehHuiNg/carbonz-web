@@ -18,7 +18,7 @@ export function SiteFooter() {
           <div className="grid gap-12 md:grid-cols-[1.3fr_2fr]">
             <div>
               <Link to="/" aria-label="CarbonZ home"><Logo mono /></Link>
-              <p className="mt-5 text-title">Build with AI. Keep your keys to yourself.</p>
+              <p className="mt-5 text-title">Security for everything you build with AI.</p>
             </div>
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
               {columns.map((column) => (

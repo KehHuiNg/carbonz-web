@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Activity, BellRing, Check, FileSearch, KeyRound, RefreshCw, RotateCcw, ScanSearch, CircleHelp } from "lucide-react";
 import { Button, Card, Eyebrow, StatusChip } from "@/components/brand";
-import { NearMiss } from "@/components/home/NearMiss";
+import { NearMiss } from "./NearMiss";
 import { cn } from "@/lib/utils";
 
 function Pill({ children, className }: { children: ReactNode; className?: string }) {
@@ -36,15 +36,15 @@ export function HeroPanel() {
           </li>
         ))}
       </ul>
-      <Caption>An example with made-up data.</Caption>
+      <Caption>An example with made-up data. The app check is still being built.</Caption>
     </Card>
   );
 }
 
 const tools = [
-  { name: "Claude Code", line: "Key locks, undo and the app check" },
-  { name: "Lovable", line: "The app check" },
-  { name: "Codex", line: "The app check. Locks come later" },
+  { name: "Claude Code", line: "Key locks and undo. The app check is next" },
+  { name: "Lovable", line: "The app check, when it is ready" },
+  { name: "Codex", line: "The app check, when it is ready. Locks come later" },
 ];
 
 export function ToolsSection() {
@@ -155,7 +155,7 @@ export function MainFeatures() {
         points={["CarbonZ finds your keys and picks the locks for you.", "It tests the locks with fake keys, and again after Claude Code updates.", "You see what may stop working before you turn it on."]}>
         <NearMiss />
       </Feature>
-      <Feature id="undo" moment="When it breaks something" state="Next in the test build" flip band title="Undo mistakes" copy="CarbonZ keeps copies of your project while Claude Code works. One button brings back what it changed or deleted."
+      <Feature id="undo" moment="When it breaks something" state="In the test build" flip band title="Undo mistakes" copy="CarbonZ keeps copies of your project while Claude Code works. One button brings back what it changed or deleted."
         points={["You see what will happen first.", "Files you changed later yourself are left alone.", "Copies stay on your computer for 14 days."]}>
         <UndoDemo />
       </Feature>
@@ -197,7 +197,7 @@ export function ComingSoonSection() {
 
 const questions = [
   { q: "Do I need to know about security?", a: "No. CarbonZ picks the safe choice and explains it in plain words. The technical details are there if you want them." },
-  { q: "I build in Lovable. What does it do for me?", a: "The app check works from your app's link. Lovable runs on its own computers, so the locks and undo can't work there." },
+  { q: "I build in Lovable. What does it do for me?", a: "The app check will work from your app's link. Lovable runs on its own computers, so the locks and undo can't work there." },
   { q: "Does CarbonZ see my keys?", a: "The app looks for them on your Mac so it can lock them. Your keys are never sent to us, and no screen shows a whole key." },
   { q: "Is my app safe if nothing risky was found?", a: "No check can promise that. We tell you what we looked at and what we did not." },
   { q: "Can I turn it off?", a: "Yes, at any time. CarbonZ takes its part out of Claude Code's settings and leaves your own settings as they are." },

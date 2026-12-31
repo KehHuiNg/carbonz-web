@@ -7,8 +7,11 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  { to: "/how-it-works", label: "How it works" },
-  { to: "/trust", label: "Trust" },
+  { to: "/", hash: "what-it-does", label: "What it does" },
+  { to: "/", hash: "coming-soon", label: "Coming soon" },
+  { to: "/", hash: "questions", label: "Questions" },
+  { to: "/how-it-works", hash: undefined, label: "How it works" },
+  { to: "/trust", hash: undefined, label: "Trust" },
 ] as const;
 
 // A static page served next to this app.
@@ -31,7 +34,7 @@ export function SiteHeader() {
         <div className="mx-auto flex h-20 max-w-[1200px] items-center justify-between gap-5 px-6">
           <Link to="/" aria-label="CarbonZ home"><Logo /></Link>
           <nav className="hidden items-center gap-5 lg:flex" aria-label="Main navigation">
-            {NAV.map((item) => <Link key={item.to} to={item.to} className="text-label text-ink-muted hover:text-ink" activeProps={{ className: "text-blue-ink" }}>{item.label}</Link>)}
+            {NAV.map((item) => <Link key={item.label} to={item.to} hash={item.hash} activeOptions={{ includeHash: item.hash !== undefined }} className="text-label text-ink-muted hover:text-ink" activeProps={{ className: "text-blue-ink" }}>{item.label}</Link>)}
           </nav>
           <div className="hidden items-center gap-3 lg:flex">
             <Button asChild><a href={DOWNLOAD_URL}>Get early access</a></Button>
@@ -49,7 +52,7 @@ export function SiteHeader() {
         <DialogDescription className="sr-only">CarbonZ site navigation and early access.</DialogDescription>
         <Logo mono />
         <nav className="mt-16 flex flex-col gap-5" aria-label="Mobile navigation">
-          {NAV.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="text-display-l text-dark-band-ink">{item.label}</Link>)}
+          {NAV.map((item) => <Link key={item.label} to={item.to} hash={item.hash} onClick={() => setOpen(false)} className="text-display-l text-dark-band-ink">{item.label}</Link>)}
         </nav>
         <div className="absolute inset-x-6 bottom-6 flex flex-col gap-4 pt-10">
           <Button asChild size="l" className="border-ground bg-ground text-ink"><a href={DOWNLOAD_URL}>Get early access</a></Button>

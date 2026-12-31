@@ -15,8 +15,8 @@ export const Route = createFileRoute("/trust")({
 });
 
 const columns = [
-  { title: "What it reads", items: ["Files where keys are usually saved, to find and lock them", "The list of projects in Claude Code's settings", "Claude Code's own settings, to add and check the locks"] },
-  { title: "What it keeps, on your Mac", items: ["The kind of key and where it is", "Its first and last two characters, and a code to recognise it again", "What the locks stopped"] },
+  { title: "What it reads", items: ["Files where keys are usually saved, to find and lock them", "The list of projects in Claude Code's settings", "Claude Code's own settings, to add and check the locks", "Your project's files, to make copies for undo"] },
+  { title: "What it keeps, on your Mac", items: ["The kind of key and where it is", "Its first and last two characters, and a code to recognise it again", "What the locks stopped", "Copies of your project for undo, for 14 days"] },
   { title: "What it sends", items: ["Nothing about your keys, files or projects", "The app needs no account", "This website stores your email if you sign in or ask for early access"] },
 ];
 
