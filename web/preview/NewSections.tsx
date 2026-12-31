@@ -36,8 +36,8 @@ export function FreeCheckSection() {
       <div className="grid gap-10 rounded-28 bg-surface p-6 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
         <div>
           <Eyebrow>Free check</Eyebrow>
-          <h2 id="free-check-title" className="mt-3 text-display-l">Check your app before you share it</h2>
-          <p className="mt-5 text-body-l text-ink-muted">Made something with Lovable, Claude Code or Codex? We look at it the way a stranger would, and tell you what to fix. One app or site, free.</p>
+          <h2 id="free-check-title" className="mt-3 text-display-l">Get one free check</h2>
+          <p className="mt-5 text-body-l text-ink-muted">Made something with Lovable, Claude Code or Codex? We check one app or site for you, free, before you share it.</p>
           <ol className="mt-8 space-y-6">
             {checkSteps.map((step, index) => (
               <li key={step.title} className="flex gap-4">
@@ -75,7 +75,7 @@ const included = [
   "Locks that keep your saved keys away from Claude Code",
   "Undo, for when your AI changes or deletes something",
   "A check before you share your app",
-  "Regular checks of the apps you already shared",
+  "Regular checks of the apps you already shared (coming soon)",
   "New checks as attacks change",
 ];
 

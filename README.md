@@ -58,4 +58,4 @@ The site now describes only what the app does: find, protect and prove, for Clau
 
 ### Preview (web/preview/)
 
-The free check form and the price, in the site's design, waiting for approval. `npx vite build -c vite.preview.config.ts` in `web/` writes `dist-preview/`. It never writes to `docs/`, so it is never published. The form sends nothing.
+A fuller homepage in the site's design, waiting for approval: locks, undo, the app check, four features marked "coming soon", the free check form and the price. `npx vite build -c vite.preview.config.ts` in `web/` writes `dist-preview/`. It never writes to `docs/`, so it is never published. The form sends nothing.
