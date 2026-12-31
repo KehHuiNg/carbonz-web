@@ -6,9 +6,9 @@ export function socialImageMeta() {
     { property: "og:image", content: SOCIAL_IMAGE_URL },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
-    { property: "og:image:alt", content: "CarbonZ. Build with AI. Keep your keys to yourself." },
+    { property: "og:image:alt", content: "CarbonZ. Security for everything you build with AI." },
     { name: "twitter:image", content: SOCIAL_IMAGE_URL },
-    { name: "twitter:image:alt", content: "CarbonZ. Build with AI. Keep your keys to yourself." },
+    { name: "twitter:image:alt", content: "CarbonZ. Security for everything you build with AI." },
   ];
 }
 

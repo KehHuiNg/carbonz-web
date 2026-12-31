@@ -50,8 +50,12 @@ The marketing pages are a Vite + React app in `web/`, ported from the old Lovabl
 
 ### Wording (30 December 2026)
 
-The site follows the plain words guide in the app repository (`docs/plain-words.md`). It describes only what the test build does. Undo, the check before you share and Codex are named as being built. `web/public/carbonz-social.png` is a 1200 by 630 picture of the homepage without its header: take it again when the headline changes.
+The site follows the plain words guide in the app repository (`docs/plain-words.md`). Each feature carries a label for how far along it is ("In the test build", "Being built", "Coming soon"): change it in `web/src/components/home/Features.tsx` when that changes. `web/public/carbonz-social.png` is a 1200 by 630 picture of the homepage without its header: take it again when the headline changes.
 
 ### Taken down on 29 December 2026
 
 The site now describes only what the app does: find, protect and prove, for Claude Code on a Mac. The business, developer and pricing pages, and the parts about key swap, traps, clean-up and company policy, are in the history at `bc959c1`. Bring a page back only when the app does what it says.
+
+### Preview (web/preview/)
+
+The homepage with the free check form and the price added, both waiting for approval. `npx vite build -c vite.preview.config.ts` in `web/` writes `dist-preview/`. It never writes to `docs/`, so it is never published. The form sends nothing.
