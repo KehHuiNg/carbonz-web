@@ -4,7 +4,8 @@ import { ExplainerLauncher } from "@/components/explainer/ExplainerLauncher";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { WaitlistSection } from "@/components/site/WaitlistSection";
 import { ComingSoonSection, HeroPanel, MainFeatures, QuestionsSection, ToolsSection } from "@/components/home/Features";
-import { FreeCheckSection, PriceSection } from "./NewSections";
+import { PriceSection } from "@/components/home/Price";
+import { FreeCheckSection } from "./NewSections";
 
 const NAV = [
   { href: "#what-it-does", label: "What it does" },

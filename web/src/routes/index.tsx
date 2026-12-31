@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Button, Card, Pattern, StatCard } from "@/components/brand";
 import { ExplainerLauncher } from "@/components/explainer/ExplainerLauncher";
 import { ComingSoonSection, HeroPanel, MainFeatures, QuestionsSection, ToolsSection } from "@/components/home/Features";
+import { PriceSection } from "@/components/home/Price";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { marketingHead } from "@/components/site/site-head";
 
@@ -48,6 +49,7 @@ function HomePage() {
         </Card>
       </section>
       <ComingSoonSection />
+      <PriceSection />
       <QuestionsSection />
       <section className="mx-auto max-w-content px-6 pb-8">
         <div className="flex flex-col gap-5 rounded-28 bg-surface px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
