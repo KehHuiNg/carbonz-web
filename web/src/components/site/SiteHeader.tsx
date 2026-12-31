@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { to: "/", hash: "what-it-does", label: "What it does" },
   { to: "/", hash: "coming-soon", label: "Coming soon" },
+  { to: "/", hash: "price", label: "Price" },
   { to: "/", hash: "questions", label: "Questions" },
   { to: "/how-it-works", hash: undefined, label: "How it works" },
   { to: "/trust", hash: undefined, label: "Trust" },

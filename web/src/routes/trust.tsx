@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Eye, ListChecks, RotateCcw } from "lucide-react";
-import { Card, Eyebrow } from "@/components/brand";
+import { Check, Eye, ListChecks, Mail, RotateCcw } from "lucide-react";
+import { Button, Card, Eyebrow } from "@/components/brand";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { marketingHead } from "@/components/site/site-head";
 
@@ -75,7 +75,8 @@ function TrustPage() {
 
       <section className="site-band">
         <Card className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-6 p-6 md:p-8">
-          <div><Eyebrow>Security contact</Eyebrow><h2 className="mt-2 text-display-s">Report a security problem</h2><p className="mt-3 max-w-2xl text-body text-ink-muted">We don't have a working address for this yet. It will be listed here. Never send anyone a real key.</p></div>
+          <div><Eyebrow>Security contact</Eyebrow><h2 className="mt-2 text-display-s">Report a security problem</h2><p className="mt-3 max-w-2xl text-body text-ink-muted">Email the details to <a href="mailto:keh.ng@haconstudio.com" className="break-words font-semibold text-ink underline">keh.ng@haconstudio.com</a>. Never send anyone a real key.</p></div>
+          <Button variant="secondary" asChild><a href="mailto:keh.ng@haconstudio.com"><Mail aria-hidden="true" /> Email us</a></Button>
         </Card>
       </section>
     </SiteLayout>

@@ -34,6 +34,7 @@ export function SiteFooter() {
                 <ul className="mt-4 space-y-3 text-body-s text-dark-band-ink/75">
                   <li><a href="/signin/" className="hover:text-dark-band-ink">Sign in</a></li>
                   <li><a href="/download/" className="hover:text-dark-band-ink">Get early access</a></li>
+                  <li><a href="mailto:keh.ng@haconstudio.com" className="break-words hover:text-dark-band-ink">Contact keh.ng@haconstudio.com</a></li>
                 </ul>
               </div>
             </div>
